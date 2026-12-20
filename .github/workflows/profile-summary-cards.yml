@@ -20,19 +20,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
+          NAME: "Dominik Obuch"
           TIME_ZONE: Europe/Warsaw
           THEME: github_dark
           AUTO_PUSH: false
+      - name: Preserve dark cards
+        run: |
+          rm -rf /tmp/cards_dark
+          cp -r profile-summary-card-output/github_dark /tmp/cards_dark
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
+          NAME: "Dominik Obuch"
           TIME_ZONE: Europe/Warsaw
           THEME: github
           AUTO_PUSH: false
-      - name: Commit & Push
+      - name: Merge & Push
         run: |
+          rm -rf profile-summary-card-output/github_dark
+          cp -r /tmp/cards_dark profile-summary-card-output/github_dark
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add profile-summary-card-output/
