@@ -1,0 +1,41 @@
+name: GitHub-Profile-Summary-Cards
+
+on:
+  schedule:
+    # Runs daily at 02:15 UTC
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-summary-cards
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Europe/Warsaw
+          THEME: github_dark
+          AUTO_PUSH: false
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Europe/Warsaw
+          THEME: github
+          AUTO_PUSH: false
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add profile-summary-card-output/
+          if git commit -m "chore: update profile summary cards"; then
+            git push
+          fi
